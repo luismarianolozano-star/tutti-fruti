@@ -1,0 +1,205 @@
+/* Chips de categorías en el menú */
+.chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-cat {
+  padding: 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #0d2619;
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip-cat.activa {
+  background: #eab308;
+  color: #0f172a;
+  border-color: #eab308;
+}
+
+/* Cabecera de juego con Letra Gigante */
+.cabecera-tutti {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
+.caja-letra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #facc15;
+  color: #0f172a;
+  padding: 6px 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(250, 204, 21, 0.45);
+}
+
+.caja-letra small {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.caja-letra strong {
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.btn-voz-mini {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Formulario de escritura */
+.vista-fase {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-campos-tutti {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-categoria label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fde047;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.btn-basta {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+}
+
+.btn-basta:active {
+  transform: scale(0.97);
+}
+
+/* Pantalla de Revisión */
+.aviso-basta {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 900;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.ayuda-revision {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.lista-revision {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.bloque-cat-rev {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.bloque-cat-rev h4 {
+  font-size: 0.8rem;
+  color: #facc15;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.fila-resp-jugador {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.fila-resp-jugador.invalidada .palabra-resp {
+  text-decoration: line-through;
+  color: #f87171;
+}
+
+.pts-badge {
+  font-weight: 900;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.pts-10 { background: #22c55e; color: #052e16; }
+.pts-5  { background: #38bdf8; color: #0f172a; }
+.pts-0  { background: rgba(255, 255, 255, 0.15); color: #94a3b8; }
+
+.texto-espera {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* Podio Final */
+.podio-caja {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-podio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-podio {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.item-podio:first-child {
+  border: 2px solid #facc15;
+  background: rgba(250, 204, 21, 0.15);
+}

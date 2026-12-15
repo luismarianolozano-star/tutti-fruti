@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tutti Frutti P2P</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/lobby.css" />
+  <link rel="stylesheet" href="./css/tutti.css" />
+  <script src="./js/peerjs.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="tarjeta">
+      <header class="encabezado">
+        <h1>✏️ Tutti Frutti</h1>
+        <span class="badge">Multijugador P2P • Sin Servidor</span>
+      </header>
+
+      <div class="campo">
+        <label for="input-nombre">Tu nombre</label>
+        <input id="input-nombre" type="text" placeholder="Ej: Sofi" maxlength="14" autocomplete="off" />
+      </div>
+
+      <!-- Selfie / Avatar -->
+      <div class="campo">
+        <label>Tu foto o personaje</label>
+        <div class="selector-avatar">
+          <div id="preview-avatar" class="avatar-circulo grande">🤠</div>
+          <div class="avatar-controles">
+            <label for="input-foto" class="btn-camara">📸 Sacar Selfie / Foto</label>
+            <input id="input-foto" type="file" accept="image/*" capture="user" class="oculto" />
+            <div id="lista-presets" class="presets-fila"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu-principal" class="grupo-botones">
+        <button id="btn-abrir-crear" class="btn primario">Crear Sala</button>
+        <button id="btn-abrir-unir" class="btn secundario">Unirse a Sala</button>
+      </div>
+
+      <!-- Submenú Crear -->
+      <div id="panel-crear" class="subpanel oculto">
+        <h3>Configurar Partida</h3>
+
+        <div class="campo">
+          <label>Cantidad de Letras (Rondas)</label>
+          <div class="selector-opciones" id="selector-rondas">
+            <button type="button" class="opcion" data-valor="3">3 Rondas</button>
+            <button type="button" class="opcion activa" data-valor="5">5 Rondas</button>
+            <button type="button" class="opcion" data-valor="7">7 Rondas</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Categorías (tocá para activar/quitar)</label>
+          <div id="chips-categorias" class="chips-grid"></div>
+          <div class="fila-acciones">
+            <input id="input-nueva-cat" type="text" placeholder="Agregar categoría (ej: Banda)..." maxlength="18" />
+            <button type="button" id="btn-agregar-cat" class="btn secundario" style="width:auto;">+</button>
+          </div>
+        </div>
+
+        <div class="fila-acciones">
+          <button id="btn-volver-crear" class="btn fantasma">Volver</button>
+          <button id="btn-confirmar-crear" class="btn primario">Abrir Sala</button>
+        </div>
+      </div>
+
+      <!-- Submenú Unirse -->
+      <div id="panel-unir" class="subpanel oculto">
+        <h3>Ingresar a una Sala</h3>
+        <div class="campo">
+          <label for="input-codigo">Código de 4 letras</label>
+          <input id="input-codigo" type="text" placeholder="Ej: A1B2" maxlength="4" style="text-transform: uppercase;" />
+        </div>
+        <div class="fila-acciones">
+          <button id="btn-volver-unir" class="btn fantasma">Volver</button>
+          <button id="btn-conectar" class="btn primario">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: LOBBY -->
+    <section id="pantalla-lobby" class="tarjeta oculto">
+      <div class="info-sala">
+        <div>
+          <span class="etiqueta">CÓDIGO DE SALA</span>
+          <strong id="lbl-codigo" class="codigo-grande">----</strong>
+        </div>
+        <div class="reglas-activas">
+          <span id="lbl-rondas-lobby" class="pill">5 Rondas</span>
+          <span id="lbl-cats-lobby" class="pill">6 Categorías</span>
+        </div>
+      </div>
+
+      <div class="columna-equipo">
+        <h4 id="titulo-jugadores-lobby">Jugadores en sala (mínimo 2)</h4>
+        <ul id="lista-jugadores-lobby" class="lista-jugadores"></ul>
+      </div>
+
+      <button id="btn-empezar" class="btn primario oculto" disabled>Esperando jugadores...</button>
+    </section>
+
+    <!-- PANTALLA 3: JUEGO TUTTI FRUTTI -->
+    <section id="pantalla-juego" class="tarjeta oculto">
+      <!-- Cabecera con Ronda, Letra Gigante y Botón Voz -->
+      <header class="cabecera-tutti">
+        <span id="lbl-ronda-actual" class="pill">Ronda 1 / 5</span>
+        <div class="caja-letra">
+          <small>LETRA</small>
+          <strong id="lbl-letra-gigante">A</strong>
+        </div>
+        <button id="btn-voz" class="btn-voz-mini">🔊 Voz</button>
+      </header>
+
+      <!-- SUBPANTALLA A: HOJA DE ESCRITURA -->
+      <div id="vista-escribiendo" class="vista-fase">
+        <div id="formulario-categorias" class="lista-campos-tutti"></div>
+        <button id="btn-basta" class="btn-basta">✋ ¡BASTA PARA MÍ!</button>
+      </div>
+
+      <!-- SUBPANTALLA B: REVISIÓN Y PUNTAJES (10 / 5 / 0) -->
+      <div id="vista-revision" class="vista-fase oculto">
+        <div id="banner-basta" class="aviso-basta"></div>
+        <p class="ayuda-revision">Tocá una palabra dudosa para anularla (0 pts) antes de sumar:</p>
+        <div id="contenedor-revision" class="lista-revision"></div>
+        <button id="btn-siguiente-ronda" class="btn primario oculto">Sumar y Siguiente Letra ➡️</button>
+        <p id="lbl-esperando-host" class="texto-espera">Esperando que el anfitrión cierre la revisión...</p>
+      </div>
+
+      <!-- SUBPANTALLA C: PODIO FINAL -->
+      <div id="vista-final" class="vista-fase oculto">
+        <div class="podio-caja">
+          <span style="font-size:3.5rem;">🏆</span>
+          <h2 id="titulo-podio">¡GANADOR!</h2>
+          <div id="tabla-podio" class="lista-podio"></div>
+          <button id="btn-revancha" class="btn primario oculto">Jugar Revancha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
